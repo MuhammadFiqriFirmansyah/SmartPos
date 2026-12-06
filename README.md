@@ -16,6 +16,7 @@ SmartPOS merupakan aplikasi POS untuk mensimulasikan alur kerja toko secara teri
 <p align="center">
   <a href="#alur-aplikasi">Alur Aplikasi</a> ·
   <a href="#fitur-utama">Jelajahi Fitur</a> ·
+  <a href="#tampilan-aplikasi">Tampilan Aplikasi</a> ·
   <a href="#cara-menjalankan">Panduan Instalasi</a> ·
   <a href="#database-dan-migrasi">Struktur Database</a>
 </p>
@@ -44,6 +45,44 @@ flowchart LR
 ```
 
 Produk dengan riwayat perubahan stok atau transaksi tidak dapat dihapus. Kategori yang masih digunakan produk juga tidak dapat dihapus.
+
+## Tampilan Aplikasi
+
+Screenshot berikut menggunakan data demo, bukan database toko sebenarnya.
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Dashboard</strong><br>
+      <img src="./assets/readme-screenshots/dashboard.png" alt="Dashboard dengan ringkasan stok, penjualan, dan peringatan stok menipis" width="100%">
+      <p>Ringkasan kondisi toko, pendapatan hari ini, dan produk yang perlu diisi ulang.</p>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Produk</strong><br>
+      <img src="./assets/readme-screenshots/produk.png" alt="Daftar produk dengan filter kategori, harga, dan stok" width="100%">
+      <p>Kelola produk, lihat kategori dan harga, serta pantau stok dan batas minimumnya.</p>
+    </td>
+  </tr>
+  <tr>
+    <td colspan="2" valign="top">
+      <strong>Kasir</strong><br>
+      <img src="./assets/readme-screenshots/kasir.png" alt="Halaman kasir dengan daftar produk dan panel keranjang" width="100%">
+      <p>Cari produk dan susun keranjang sebelum menyimpan transaksi.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <strong>Riwayat Stok</strong><br>
+      <img src="./assets/readme-screenshots/riwayat-stok.png" alt="Riwayat stok masuk, stok keluar, dan penjualan" width="100%">
+      <p>Lacak perubahan stok, termasuk pengurangan otomatis setelah checkout.</p>
+    </td>
+    <td width="50%" valign="top">
+      <strong>Riwayat Transaksi</strong><br>
+      <img src="./assets/readme-screenshots/riwayat-transaksi.png" alt="Daftar transaksi dengan filter tanggal dan tombol ekspor Excel" width="100%">
+      <p>Tinjau pembayaran dan kembalian, filter tanggal, lalu ekspor laporan ke Excel.</p>
+    </td>
+  </tr>
+</table>
 
 ## Cara menjalankan
 
