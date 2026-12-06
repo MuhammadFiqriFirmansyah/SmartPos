@@ -4,12 +4,19 @@
 
 ## Tujuan Proyek
 
-SmartPOS dibuat sebagai simulasi pengelolaan operasional toko dalam satu aplikasi, mulai dari mengatur kategori dan produk, memantau persediaan, hingga memproses checkout dan menyimpan riwayat transaksi. Proyek ini juga menerapkan konsep CRUD, query SQL berparameter, relasi tabel, dan transaksi database menggunakan Flask serta SQLite.
+SmartPOS merupakan aplikasi POS untuk mensimulasikan alur kerja toko secara terintegrasi. Pengguna dapat mengelola kategori dan produk, memantau persediaan, memproses penjualan, serta meninjau laporan dan riwayat transaksi. Proyek ini dibuat untuk menerapkan konsep CRUD, query SQL berparameter, relasi tabel, dan transaksi database menggunakan Flask serta SQLite.
 
 <p align="center">
-  <a href="#fitur">Fitur</a> ·
-  <a href="#cara-menjalankan">Cara Menjalankan</a> ·
-  <a href="#database-dan-migrasi">Database</a>
+  <strong>Kelola Produk</strong> &nbsp;→&nbsp;
+  <strong>Pantau Stok</strong> &nbsp;→&nbsp;
+  <strong>Proses Penjualan</strong> &nbsp;→&nbsp;
+  <strong>Tinjau Laporan</strong>
+</p>
+
+<p align="center">
+  <a href="#fitur">Jelajahi Fitur</a> ·
+  <a href="#cara-menjalankan">Panduan Instalasi</a> ·
+  <a href="#database-dan-migrasi">Struktur Database</a>
 </p>
 
 ## Fitur
