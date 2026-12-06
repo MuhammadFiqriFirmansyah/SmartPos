@@ -14,21 +14,34 @@ SmartPOS merupakan aplikasi POS untuk mensimulasikan alur kerja toko secara teri
 </p>
 
 <p align="center">
-  <a href="#fitur">Jelajahi Fitur</a> ·
+  <a href="#alur-aplikasi">Alur Aplikasi</a> ·
+  <a href="#fitur-utama">Jelajahi Fitur</a> ·
   <a href="#cara-menjalankan">Panduan Instalasi</a> ·
   <a href="#database-dan-migrasi">Struktur Database</a>
 </p>
 
-## Fitur
+## Fitur Utama
 
-- **Dashboard**: ringkasan produk, total stok, transaksi dan pendapatan hari ini, serta peringatan stok menipis.
-- **Kategori dan produk**: tambah, edit, cari, dan urutkan produk berdasarkan kategori.
-- **Kode produk otomatis**: kode mengikuti kategori, misalnya `AKS001` untuk Aksesoris dan `DRK001` untuk Minuman.
-- **Kasir**: cari produk berdasarkan nama atau kode, kelola keranjang, checkout, dan hitung kembalian.
-- **Pemantauan stok**: atur batas minimum per produk (default 5), catat stok masuk/keluar, dan lihat riwayat perubahan stok. Checkout mencatat pengurangan stok secara otomatis.
-- **Riwayat transaksi**: lihat detail transaksi dan ekspor laporan Excel menggunakan filter tanggal.
-- **Backup database**: buat dan unduh salinan database dari menu Backup Database.
-- **Antarmuka responsif** dengan palet hijau dan krem.
+- 📊 **Dashboard** — ringkasan produk, stok, transaksi dan pendapatan hari ini, serta peringatan stok menipis.
+- 🏷️ **Kategori & produk** — tambah, edit, cari, dan urutkan produk berdasarkan kategori.
+- 🔢 **Kode otomatis** — kode mengikuti kategori, misalnya `AKS001` untuk Aksesoris dan `DRK001` untuk Minuman.
+- 🛒 **Kasir** — cari produk berdasarkan nama/kode, kelola keranjang, checkout, dan hitung kembalian.
+- 📦 **Kontrol stok** — atur batas minimum, catat stok masuk/keluar, dan lihat riwayat. Penjualan otomatis mengurangi stok.
+- 🧾 **Riwayat transaksi** — lihat detail dan ekspor laporan Excel berdasarkan filter tanggal.
+- 💾 **Backup database** — buat dan unduh salinan database.
+- 🎨 **UI responsif** — tampilan berbahasa Indonesia dengan palet hijau-krem.
+
+## Alur Aplikasi
+
+```mermaid
+flowchart LR
+    A["Kelola kategori dan produk"] --> B["Atur stok dan batas minimum"]
+    B --> C["Cari produk di Kasir"]
+    C --> D["Checkout dan hitung kembalian"]
+    D --> E["Stok berkurang otomatis"]
+    E --> F["Riwayat transaksi dan laporan"]
+    F --> G["Ekspor Excel atau buat backup"]
+```
 
 Produk dengan riwayat perubahan stok atau transaksi tidak dapat dihapus. Kategori yang masih digunakan produk juga tidak dapat dihapus.
 
@@ -80,6 +93,14 @@ python init_db.py
 Inisialisasi menyelaraskan kode produk lama, menambahkan batas minimum stok, dan membuat catatan saldo awal berdasarkan stok yang tersedia saat itu. Riwayat perubahan stok sebelum fitur ini diaktifkan tidak dapat direkonstruksi. Inisialisasi tidak menghapus produk atau transaksi yang sudah ada.
 
 Tabel utama: `kategori`, `produk`, `transaksi`, `detail_transaksi`, dan `riwayat_stok`. Detail transaksi dan riwayat stok menyimpan snapshot nama/kode agar catatan tetap terbaca setelah informasi produk diedit.
+
+```mermaid
+erDiagram
+    KATEGORI ||--o{ PRODUK : mengelompokkan
+    PRODUK ||--o{ DETAIL_TRANSAKSI : tercatat
+    TRANSAKSI ||--o{ DETAIL_TRANSAKSI : memuat
+    PRODUK ||--o{ RIWAYAT_STOK : mencatat
+```
 
 ## Teknologi dan struktur proyek
 
