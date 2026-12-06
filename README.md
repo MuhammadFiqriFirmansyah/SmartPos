@@ -2,16 +2,15 @@
   <img src="./assets/readme-cover.svg" alt="SmartPOS oleh Muhammad Fiqri Firmansyah, NIM 312310629, Universitas Pelita Bangsa" width="100%">
 </p>
 
+## Tujuan Proyek
+
+SmartPOS dibuat sebagai simulasi pengelolaan operasional toko dalam satu aplikasi, mulai dari mengatur kategori dan produk, memantau persediaan, hingga memproses checkout dan menyimpan riwayat transaksi. Proyek ini juga menerapkan konsep CRUD, query SQL berparameter, relasi tabel, dan transaksi database menggunakan Flask serta SQLite.
+
 <p align="center">
   <a href="#fitur">Fitur</a> ·
   <a href="#cara-menjalankan">Cara Menjalankan</a> ·
   <a href="#database-dan-migrasi">Database</a>
 </p>
-
-> [!NOTE]
-> **Tentang Proyek**
->
-> SmartPOS merupakan proyek pembelajaran untuk menerapkan pengelolaan data dengan Flask dan SQLite. Aplikasi mencakup alur inventaris hingga checkout, dengan fokus pada CRUD, query SQL berparameter, relasi tabel, dan transaksi database yang konsisten.
 
 ## Fitur
 
