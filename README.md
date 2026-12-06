@@ -8,15 +8,10 @@
   <a href="#database-dan-migrasi">Database</a>
 </p>
 
-| Nama | NIM | Kampus |
-|---|---|---|
-| Muhammad Fiqri Firmansyah | 312310629 | Universitas Pelita Bangsa |
-
----
-
-## Tentang Proyek
-
-SmartPOS merupakan proyek pembelajaran untuk menerapkan pengelolaan data dengan Flask dan SQLite. Aplikasi mencakup alur inventaris hingga checkout, dengan fokus pada CRUD, query SQL berparameter, relasi tabel, dan transaksi database yang konsisten.
+> [!NOTE]
+> **Tentang Proyek**
+>
+> SmartPOS merupakan proyek pembelajaran untuk menerapkan pengelolaan data dengan Flask dan SQLite. Aplikasi mencakup alur inventaris hingga checkout, dengan fokus pada CRUD, query SQL berparameter, relasi tabel, dan transaksi database yang konsisten.
 
 ## Fitur
 
