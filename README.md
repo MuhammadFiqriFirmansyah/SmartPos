@@ -1,17 +1,16 @@
-<div align="center">
-  <h1>SmartPOS</h1>
-  <p><strong>Sistem Point of Sale & Manajemen Inventaris</strong></p>
-  <p>Aplikasi penjualan berbasis web untuk mengelola produk, stok, transaksi, dan laporan toko.</p>
-  <p>
-    <code>Python</code> · <code>Flask</code> · <code>SQLite</code> ·
-    <code>Bootstrap 5</code> · <code>JavaScript</code>
-  </p>
-  <p>
-    <a href="#fitur">Fitur</a> ·
-    <a href="#cara-menjalankan">Cara Menjalankan</a> ·
-    <a href="#database-dan-migrasi">Database</a>
-  </p>
-</div>
+<p align="center">
+  <img src="./assets/readme-cover.svg" alt="SmartPOS oleh Muhammad Fiqri Firmansyah, NIM 312310629, Universitas Pelita Bangsa" width="100%">
+</p>
+
+<p align="center">
+  <a href="#fitur">Fitur</a> ·
+  <a href="#cara-menjalankan">Cara Menjalankan</a> ·
+  <a href="#database-dan-migrasi">Database</a>
+</p>
+
+| Nama | NIM | Kampus |
+|---|---|---|
+| Muhammad Fiqri Firmansyah | 312310629 | Universitas Pelita Bangsa |
 
 ---
 
