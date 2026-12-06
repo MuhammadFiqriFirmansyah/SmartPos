@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">TRANSAKSI BARU</span>
+    <h1>Kasir</h1>
+    <p>Pilih produk untuk mulai membuat transaksi.</p>
+  </div>
+</div>
+
+<div class="row g-4 align-items-start">
+  <div class="col-xl-8">
+    <section class="card data-card">
+      <div class="card-header">
+        <div><h2>Pilih Produk</h2><p>Klik produk untuk menambahkan ke keranjang</p></div>
+        <span class="section-icon icon-blue"><i class="bi bi-grid"></i></span>
+      </div>
+      <div class="card-body">
+        <div class="cashier-search">
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input id="kasir-product-search" type="search" class="form-control" placeholder="Cari nama atau kode produk..." autocomplete="off" aria-label="Cari produk">
+          </div>
+          <span id="kasir-product-count" class="product-count">{{ products|length }} produk tersedia</span>
+        </div>
+        {% if products %}
+        <div id="kasir-products-grid" class="row row-cols-1 row-cols-sm-2 row-cols-xxl-3 g-3">
+          {% for p in products %}
+          <div class="col">
+            <button type="button" class="product-choice w-100" data-id="{{ p.id }}" data-code="{{ p.kode_produk }}" data-name="{{ p.nama_produk }}" data-category="{{ p.nama_kategori }}" data-price="{{ p.harga }}" data-stock="{{ p.stok }}">
+              <span class="product-choice-icon"><i class="bi bi-box-seam"></i></span>
+              <span class="product-choice-info">
+                <strong>{{ p.nama_produk }}</strong>
+                <small>{{ p.nama_kategori }} · {{ p.harga|rupiah }} · {{ p.kode_produk }}</small>
+              </span>
+              <span class="product-stock">{{ p.stok }} stok</span>
+            </button>
+          </div>
+          {% endfor %}
+        </div>
+        <div id="kasir-no-results" class="empty-state d-none"><i class="bi bi-search"></i><span>Produk tidak ditemukan. Coba kata kunci lain.</span></div>
+        {% else %}
+        <div class="empty-state"><i class="bi bi-box"></i><span>Belum ada produk dengan stok tersedia.</span></div>
+        {% endif %}
+      </div>
+    </section>
+  </div>
+
+  <div class="col-xl-4">
+    <form method="post" action="{{ url_for('checkout') }}" id="checkout-form">
+      <input type="hidden" name="items" id="cart-data">
+      <section class="card cart-card">
+        <div class="card-header">
+          <div><h2>Keranjang</h2><p>Ringkasan belanja</p></div>
+          <span class="section-icon icon-green"><i class="bi bi-basket2"></i></span>
+        </div>
+        <div class="card-body">
+          <div id="cart-items"><p class="empty-cart">Keranjang masih kosong.</p></div>
+          <div class="total-panel">
+            <span>Total Pembayaran</span>
+            <strong id="cart-total">Rp0</strong>
+          </div>
+          <label class="form-label mt-3" for="payment">Jumlah Bayar</label>
+          <div class="input-group">
+            <span class="input-group-text">Rp</span>
+            <input type="number" min="0" step="1" name="jumlah_bayar" id="payment" class="form-control" placeholder="Masukkan jumlah bayar" required>
+          </div>
+          <button class="btn btn-primary w-100 mt-3 checkout-button">
+            <i class="bi bi-check2-circle"></i> Simpan Transaksi
+          </button>
+          <small class="checkout-hint"><i class="bi bi-shield-check"></i> Stok akan diperbarui setelah transaksi berhasil.</small>
+        </div>
+      </section>
+    </form>
+  </div>
+</div>
+{% endblock %}

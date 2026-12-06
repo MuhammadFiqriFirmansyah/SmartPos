@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">INVENTARIS TOKO</span>
+    <h1>Atur Stok</h1>
+    <p>Catat setiap barang masuk atau keluar agar stok dan riwayat tetap akurat.</p>
+  </div>
+  <a class="btn btn-light" href="{{ url_for('riwayat_stok', produk=product.id) }}"><i class="bi bi-clock-history"></i> Riwayat stok</a>
+</div>
+
+<section class="card form-card stock-adjust-card">
+  <div class="card-header">
+    <div>
+      <h2>{{ product.nama_produk }}</h2>
+      <p><span class="code-badge">{{ product.kode_produk }}</span> · {{ product.nama_kategori }}</p>
+    </div>
+    <span class="section-icon icon-blue"><i class="bi bi-box-seam"></i></span>
+  </div>
+  <div class="card-body">
+    <div class="stock-current mb-4">
+      <span>Stok saat ini</span>
+      <strong>{{ product.stok }}</strong>
+      <small>Batas minimum: {{ product.stok_minimum }}</small>
+    </div>
+    <form method="post">
+      <div class="row g-3">
+        <div class="col-md-4">
+          <label class="form-label" for="jenis">Jenis perubahan</label>
+          <select class="form-select" id="jenis" name="jenis" required>
+            <option value="masuk">Stok masuk</option>
+            <option value="keluar">Stok keluar</option>
+          </select>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="jumlah">Jumlah</label>
+          <input class="form-control" id="jumlah" name="jumlah" type="number" min="1" step="1" required>
+        </div>
+        <div class="col-md-4">
+          <label class="form-label" for="catatan">Catatan (opsional)</label>
+          <input class="form-control" id="catatan" name="catatan" maxlength="250" placeholder="Contoh: restock dari pemasok">
+        </div>
+      </div>
+      <div class="form-actions">
+        <a class="btn btn-light" href="{{ url_for('produk') }}">Kembali</a>
+        <button class="btn btn-primary"><i class="bi bi-check2"></i> Simpan Perubahan</button>
+      </div>
+    </form>
+  </div>
+</section>
+{% endblock %}

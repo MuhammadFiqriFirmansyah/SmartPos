@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">KEAMANAN DATA</span>
+    <h1>Backup Database</h1>
+    <p>Simpan salinan database dan unduh kapan saja diperlukan.</p>
+  </div>
+</div>
+
+<section class="backup-callout">
+  <div class="backup-callout-icon"><i class="bi bi-database-check"></i></div>
+  <div class="backup-callout-copy">
+    <strong>Jaga data toko tetap aman</strong>
+    <span>Backup dibuat secara konsisten menggunakan SQLite.</span>
+  </div>
+  <form method="post" action="{{ url_for('backup_create') }}">
+    <button class="btn btn-primary"><i class="bi bi-cloud-arrow-down"></i> Buat Backup</button>
+  </form>
+</section>
+
+<section class="card data-card">
+  <div class="card-header">
+    <div><h2>Arsip Backup</h2><p>{{ files|length }} file tersimpan</p></div>
+    <span class="section-icon icon-blue"><i class="bi bi-archive"></i></span>
+  </div>
+  <div class="table-responsive">
+    <table class="table align-middle mb-0 backup-table">
+      <thead><tr><th>Nama File</th><th>Tanggal Dibuat</th><th>Ukuran</th><th class="text-end">Aksi</th></tr></thead>
+      <tbody>
+        {% for f in files %}
+        <tr>
+          <td><span class="file-name"><i class="bi bi-file-earmark-lock"></i>{{ f.name }}</span></td>
+          <td>{{ f.stat().st_mtime|datetime }}</td>
+          <td><span class="count-badge">{{ (f.stat().st_size/1024)|round(1) }} KB</span></td>
+          <td class="text-end"><a class="btn btn-sm btn-light action-button" href="{{ url_for('backup_download', filename=f.name) }}"><i class="bi bi-download"></i> Unduh</a></td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4"><div class="empty-state"><i class="bi bi-cloud-arrow-up"></i><span>Belum ada backup. Buat salinan pertama untuk mengamankan data.</span></div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

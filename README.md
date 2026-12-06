@@ -1,0 +1,92 @@
+# SmartPOS
+
+SmartPOS adalah aplikasi **Point of Sale (POS)** berbasis Flask dan SQLite untuk mengelola produk, stok, penjualan, riwayat transaksi, dan backup database. Antarmukanya berbahasa Indonesia dan ditujukan untuk penggunaan lokal serta pembelajaran.
+
+## Fitur
+
+- **Dashboard**: ringkasan produk, total stok, transaksi dan pendapatan hari ini, serta peringatan stok menipis.
+- **Kategori dan produk**: tambah, edit, cari, dan urutkan produk berdasarkan kategori.
+- **Kode produk otomatis**: kode mengikuti kategori, misalnya `AKS001` untuk Aksesoris dan `DRK001` untuk Minuman.
+- **Kasir**: cari produk berdasarkan nama atau kode, kelola keranjang, checkout, dan hitung kembalian.
+- **Pemantauan stok**: atur batas minimum per produk (default 5), catat stok masuk/keluar, dan lihat riwayat perubahan stok. Checkout mencatat pengurangan stok secara otomatis.
+- **Riwayat transaksi**: lihat detail transaksi dan ekspor laporan Excel menggunakan filter tanggal.
+- **Backup database**: buat dan unduh salinan database dari menu Backup Database.
+- **Antarmuka responsif** dengan palet hijau dan krem.
+
+Produk dengan riwayat perubahan stok atau transaksi tidak dapat dihapus. Kategori yang masih digunakan produk juga tidak dapat dihapus.
+
+## Cara menjalankan
+
+### Windows (PowerShell)
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python init_db.py
+python app.py
+```
+
+### macOS / Linux
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python init_db.py
+python app.py
+```
+
+Buka [http://127.0.0.1:5000](http://127.0.0.1:5000) di browser. `init_db.py` menyiapkan tabel dan data awal; aman dijalankan kembali karena produk awal tidak diduplikasi.
+
+## Penggunaan singkat
+
+1. Tambahkan kategori dan produk melalui menu **Kategori** dan **Produk**.
+2. Atur stok atau batas minimum produk dari halaman produk.
+3. Tambahkan barang masuk/keluar lewat tombol **Atur Stok**. Catatan perubahan dapat dilihat di **Riwayat Stok**.
+4. Cari produk di **Kasir**, masukkan ke keranjang, lalu selesaikan checkout.
+5. Lihat transaksi, detail, dan ekspor Excel dari **Riwayat Transaksi**.
+6. Buat salinan database melalui **Backup Database**.
+
+### Kode produk
+
+Prefix bawaan: Aksesoris `AKS`, Alat Tulis `ALT`, Elektronik `ELE`, Kebutuhan Harian `KEB`, Makanan `MAK`, dan Minuman `DRK`. Untuk kategori lain, prefix dibuat dari tiga karakter alfanumerik pertama nama kategori. Kode produk ditentukan di server dan nomor berikutnya dibuat otomatis.
+
+## Database dan migrasi
+
+Database SQLite berada di `database/smartpos.db`. Sebelum memperbarui database proyek yang sudah berisi data, buat backup terlebih dahulu, lalu jalankan:
+
+```bash
+python init_db.py
+```
+
+Inisialisasi menyelaraskan kode produk lama, menambahkan batas minimum stok, dan membuat catatan saldo awal berdasarkan stok yang tersedia saat itu. Riwayat perubahan stok sebelum fitur ini diaktifkan tidak dapat direkonstruksi. Inisialisasi tidak menghapus produk atau transaksi yang sudah ada.
+
+Tabel utama: `kategori`, `produk`, `transaksi`, `detail_transaksi`, dan `riwayat_stok`. Detail transaksi dan riwayat stok menyimpan snapshot nama/kode agar catatan tetap terbaca setelah informasi produk diedit.
+
+## Teknologi dan struktur proyek
+
+- Python, Flask, SQLite (`sqlite3`), dan Jinja2
+- Bootstrap 5, Bootstrap Icons, dan JavaScript
+- OpenPyXL untuk ekspor Excel
+
+```text
+app.py              Route Flask dan query database
+database.py         Koneksi dan lokasi database
+schema.sql          Struktur tabel serta indeks
+init_db.py          Inisialisasi, migrasi, dan data awal
+product_codes.py    Pembuatan serta migrasi kode produk
+templates/          Halaman aplikasi
+static/css/         Gaya antarmuka
+static/js/          Interaksi halaman
+database/           Database lokal
+backups/            File backup lokal
+exports/            Hasil ekspor lokal
+```
+
+## Catatan
+
+- Proyek ini ditujukan untuk penggunaan lokal/pembelajaran, bukan deployment produksi. Belum tersedia login dan hak akses pengguna.
+- Pemulihan (restore) backup dan pemindaian barcode dengan kamera/scanner belum tersedia.
+- Database, backup, hasil ekspor, environment virtual, dan file `.env` dikecualikan dari Git agar data lokal tidak ikut terunggah.
+- Untuk mengganti secret key development, atur environment variable `SMARTPOS_SECRET_KEY`.

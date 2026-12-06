@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="page-heading">
+  <div>
+    <span class="eyebrow">INVENTARIS TOKO</span>
+    <h1>Riwayat Stok</h1>
+    <p>Telusuri stok awal, barang masuk/keluar, dan pengurangan karena penjualan.</p>
+  </div>
+  <a class="btn btn-primary" href="{{ url_for('produk') }}"><i class="bi bi-box-seam"></i> Lihat Produk</a>
+</div>
+
+<section class="card filter-card mb-4">
+  <div class="card-body">
+    <form class="row g-3 align-items-end">
+      <div class="col-lg-4">
+        <label class="form-label" for="stock-product">Produk</label>
+        <select class="form-select" id="stock-product" name="produk">
+          <option value="">Semua produk</option>
+          {% for product in products %}
+          <option value="{{ product.id }}" {% if selected_product==product.id|string %}selected{% endif %}>{{ product.kode_produk }} · {{ product.nama_produk }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <label class="form-label" for="stock-kind">Jenis perubahan</label>
+        <select class="form-select" id="stock-kind" name="jenis">
+          <option value="">Semua jenis</option>
+          <option value="saldo_awal" {% if kind=='saldo_awal' %}selected{% endif %}>Saldo awal</option>
+          <option value="masuk" {% if kind=='masuk' %}selected{% endif %}>Stok masuk</option>
+          <option value="keluar" {% if kind=='keluar' %}selected{% endif %}>Stok keluar</option>
+          <option value="penjualan" {% if kind=='penjualan' %}selected{% endif %}>Penjualan</option>
+        </select>
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <label class="form-label" for="stock-start">Dari tanggal</label>
+        <input class="form-control" id="stock-start" name="mulai" type="date" value="{{ start }}">
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <label class="form-label" for="stock-end">Sampai tanggal</label>
+        <input class="form-control" id="stock-end" name="sampai" type="date" value="{{ end }}">
+      </div>
+      <div class="col-sm-6 col-lg-2">
+        <button class="btn btn-outline-primary w-100"><i class="bi bi-funnel"></i> Filter</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="card data-card">
+  <div class="card-header">
+    <div><h2>Perubahan Stok</h2><p>{{ rows|length }} catatan ditemukan</p></div>
+    <span class="section-icon icon-blue"><i class="bi bi-clock-history"></i></span>
+  </div>
+  <div class="table-responsive">
+    <table class="table align-middle mb-0 stock-history-table">
+      <thead>
+        <tr><th>Tanggal</th><th>Produk</th><th>Jenis</th><th>Perubahan</th><th>Stok sebelum → sesudah</th><th>Catatan</th></tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+        <tr>
+          <td class="text-nowrap">{{ row.tanggal|local_datetime }}</td>
+          <td><strong>{{ row.nama_produk }}</strong><small class="d-block text-muted">{{ row.kode_produk }}</small></td>
+          <td>
+            {% if row.jenis=='saldo_awal' %}Saldo awal
+            {% elif row.jenis=='masuk' %}Stok masuk
+            {% elif row.jenis=='keluar' %}Stok keluar
+            {% else %}Penjualan{% endif %}
+          </td>
+          <td class="fw-semibold {{ 'text-success' if row.perubahan>0 else 'text-danger' if row.perubahan<0 else 'text-muted' }}">
+            {% if row.perubahan>0 %}+{{ row.perubahan }}{% elif row.perubahan<0 %}{{ row.perubahan }}{% else %}—{% endif %}
+          </td>
+          <td>{{ row.stok_sebelum }} → {{ row.stok_sesudah }}</td>
+          <td>{{ row.catatan or '—' }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6"><div class="empty-state"><i class="bi bi-clock-history"></i><span>Belum ada riwayat stok yang sesuai filter.</span></div></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
