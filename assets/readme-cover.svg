@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="420" viewBox="0 0 1200 420" role="img" aria-labelledby="title description">
   <title id="title">SmartPOS - proyek mahasiswa</title>
-  <desc id="description">Proyek Point of Sale oleh Muhammad Fiqri Firmansyah, NIM 312310629, Universitas Pelita Bangsa.</desc>
+  <desc id="description">Proyek Point of Sale kelompok oleh Muhammad Fiqri Firmansyah, NIM 312310629; Endang Sirait, NIM 312310588; dan Muhammad Adrian Arsy Fadila, NIM 312310648, dari Universitas Pelita Bangsa.</desc>
   <defs>
     <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#103B35"/>
@@ -29,17 +29,21 @@
   <text x="76" y="198" fill="#D6E8DF" font-family="Inter, Segoe UI, sans-serif" font-size="21">Point of Sale &amp; Manajemen Inventaris</text>
 
   <rect x="72" y="232" width="1056" height="122" rx="20" fill="#F7F8F3"/>
-  <text x="104" y="274" fill="#637B70" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="1.8">NAMA</text>
-  <text x="104" y="316" fill="#163B32" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700">Muhammad Fiqri Firmansyah</text>
+  <text x="104" y="265" fill="#637B70" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="1.8">ANGGOTA 1</text>
+  <text x="104" y="296" fill="#163B32" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700">Muhammad Fiqri Firmansyah</text>
+  <text x="104" y="328" fill="#637B70" font-family="Inter, Segoe UI, sans-serif" font-size="15">NIM 312310629</text>
 
-  <line x1="454" y1="258" x2="454" y2="328" stroke="#D8E5DC"/>
-  <text x="490" y="274" fill="#637B70" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="1.8">NIM</text>
-  <text x="490" y="316" fill="#163B32" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700">312310629</text>
+  <line x1="424" y1="250" x2="424" y2="336" stroke="#D8E5DC"/>
+  <text x="456" y="265" fill="#637B70" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="1.8">ANGGOTA 2</text>
+  <text x="456" y="296" fill="#163B32" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700">Endang Sirait</text>
+  <text x="456" y="328" fill="#637B70" font-family="Inter, Segoe UI, sans-serif" font-size="15">NIM 312310588</text>
 
-  <line x1="680" y1="258" x2="680" y2="328" stroke="#D8E5DC"/>
-  <text x="716" y="274" fill="#637B70" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="1.8">KAMPUS</text>
-  <text x="716" y="316" fill="#163B32" font-family="Inter, Segoe UI, sans-serif" font-size="22" font-weight="700">Universitas Pelita Bangsa</text>
+  <line x1="776" y1="250" x2="776" y2="336" stroke="#D8E5DC"/>
+  <text x="808" y="265" fill="#637B70" font-family="Inter, Segoe UI, sans-serif" font-size="12" font-weight="700" letter-spacing="1.8">ANGGOTA 3</text>
+  <text x="808" y="296" fill="#163B32" font-family="Inter, Segoe UI, sans-serif" font-size="18" font-weight="700">Muhammad Adrian Arsy Fadila</text>
+  <text x="808" y="328" fill="#637B70" font-family="Inter, Segoe UI, sans-serif" font-size="15">NIM 312310648</text>
 
   <text x="76" y="391" fill="#C9F0DC" font-family="Inter, Segoe UI, sans-serif" font-size="13" font-weight="600" letter-spacing="1.4">FLASK  ·  SQLITE  ·  BOOTSTRAP 5</text>
+  <text x="600" y="391" text-anchor="middle" fill="#D6E8DF" font-family="Inter, Segoe UI, sans-serif" font-size="13">UNIVERSITAS PELITA BANGSA</text>
   <text x="1124" y="391" text-anchor="end" fill="#D6E8DF" font-family="Inter, Segoe UI, sans-serif" font-size="13">SMARTPOS</text>
 </svg>

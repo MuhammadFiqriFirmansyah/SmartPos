@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/readme-cover.svg" alt="SmartPOS oleh Muhammad Fiqri Firmansyah, NIM 312310629, Universitas Pelita Bangsa" width="100%">
+  <img src="./assets/readme-cover.svg" alt="SmartPOS oleh Muhammad Fiqri Firmansyah (312310629), Endang Sirait (312310588), dan Muhammad Adrian Arsy Fadila (312310648), Universitas Pelita Bangsa" width="100%">
 </p>
 
 ## Tujuan Proyek
